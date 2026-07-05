@@ -1,0 +1,414 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const waitlistHref = 'mailto:hello@carolineverdier.com?subject=Cr%C3%A9e%20ton%20oracle%20%C3%A0%20Gen%C3%A8ve';
+
+const healingPossibilities = [
+  'Intensifier ta connexion intuitive et spirituelle',
+  'Re-découvrir tes rêves et les matérialiser',
+  'Traverser le chaos de toute ta puissance',
+  'Accepter pleinement qui tu es, tes cycles et tes processus intérieurs',
+  'Te mettre en lumière, toi et tes activités',
+  'Découvrir l’artiste que tu es',
+  'Manifester dans ta vie avec aisance et fluidité',
+  'Re-trouver tes élans créateurs et créatifs',
+  'Re-naître à toi',
+];
+
+const forYou = [
+  'tu as l’idée de créer un oracle et tu cherches un espace qui te donnera la motivation et la structure pour la porter jusqu’au bout',
+  'tu as besoin d’affiner ta vision pour la matérialiser',
+  'tu veux trouver ton style d’expression et créatif pour cet oracle',
+  'tu souhaites être guidée sur le processus de création et de mise dans la matière d’un projet qui combine spiritualité et concret',
+  'tu as envie d’être guidée pour garder la cohérence énergétique sur la totalité de ton projet et en faire un outil puissant',
+];
+
+const workshops = [
+  {
+    title: 'Monter dans la barque de son destin',
+    text: 'Traverser la brume et lever le voile est intense. Plonge avec prudence et discernement. Écoute les parts de toi qui s’ouvrent et se ferment. Celles qui soutiennent et celles qui ont besoin d’être soutenues.',
+  },
+  {
+    title: 'S’engager pour sa magie',
+    text: 'Le monde de l’invisible est à ta portée. Il est en toi. C’est une question d’équilibre et de courage. De faire danser ton énergie cosmique et ton humanité. Tu as fait le choix de continuer et c’est le moment de t’engager.',
+  },
+  {
+    title: 'Arriver en terre promise',
+    text: 'Tu es soutenue. Tes rêves sont tes guides et lorsque tu réponds à leur appel tu es connectée à une abondance d’opportunités, de rencontres et d’amour. Toutes les réponses sont en toi. Alors n’oublie pas de demander.',
+  },
+  {
+    title: 'Créer l’ouverture et le nouveau futur',
+    text: 'C’est le temps de l’ouverture. Du cœur, à la matière, aux autres, à toi. Ton regard prend son envol pour ouvrir les portes de ta perception et franchir un nouveau seuil.',
+  },
+  {
+    title: 'Cheminer avec intentionnalité',
+    text: 'Ce chemin est une aventure à ta découverte et chaque virage, chaque obstacle, chaque accélération est une opportunité de mieux te connaître pour mieux aimer ta divinité et ton humanité.',
+  },
+  {
+    title: 'Accueillir, lâcher, recommencer',
+    text: 'L’aboutissement est le temple de la célébration. C’est aussi le nouveau commencement. Ton initiation est terminée. Tes cellules ont transmuté. Ton initiation peut à nouveau démarrer.',
+  },
+  {
+    title: 'Se transformer pour mettre en forme',
+    text: 'Structurer, faire et se défaire pour concrétiser son projet.',
+  },
+  {
+    title: 'Rêver ensemble pour faire éclore les projets',
+    text: 'Continuer d’avancer et ne rien lâcher lorsque la fin du chemin est déjà à portée de vue.',
+  },
+  {
+    title: 'La naissance des oracles',
+    text: 'Célébration et accueil du temps de la fête et du repos bien mérité pour inspirer un nouveau souffle.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Je ne suis pas disponible à toutes les dates',
+    answer: 'Quand une nouvelle édition sera annoncée, le cursus sera pensé comme un parcours complet en présentiel à Genève. Je t’inviterai à faire le maximum pour être libre et présente à chaque atelier. Si cela n’était pas possible, je préciserai les modalités de rattrapage au moment de l’ouverture.',
+  },
+  {
+    question: 'Est-ce que les ateliers sont des temps de création ?',
+    answer: 'Les ateliers sont d’abord des temps pour te connecter à ton oracle avec les différentes pratiques et exercices proposés. Ce sont également des temps de partage et de réponses à tes questions. Entre les ateliers, tu avances sur ta création personnelle.',
+  },
+  {
+    question: 'Et si je n’ai pas encore d’idée précise ? Ou si j’ai déjà commencé ?',
+    answer: 'Que tu en sois au stade de l’idée ou que tu aies déjà commencé à créer ton oracle, si tu souhaites profiter d’un espace de création tu es la bienvenue. Crée ton oracle n’est pas pensé pour les projets déjà terminés.',
+  },
+  {
+    question: 'J’ai déjà l’oracle D’une Rive à l’Autre',
+    answer: 'Écris-moi par email. Quand une nouvelle édition ouvrira, je pourrai te dire comment cela s’articule avec ce que tu as déjà.',
+  },
+  {
+    question: 'Est-ce que je repars avec mon oracle ?',
+    answer: 'Oui. Je fais toujours imprimer les cartes qui ont été réalisées pendant le parcours. Tu repars donc avec un premier prototype imprimé de ton oracle, au moins les cartes, pour pouvoir le tenir entre tes mains, le tester et continuer à l’affiner.',
+  },
+];
+---
+
+<BaseLayout
+  title="Crée ton oracle à Genève"
+  description="Atelier de création d'oracle à Genève mêlant art, intuition, spiritualité et passage à la matière. Animé par Caroline Verdier."
+  canonical="https://lacommunautedeloracle.com/cree-ton-oracle-geneve/"
+  ogImage="https://lacommunautedeloracle.com/images/cree-ton-oracle-hero.jpg"
+>
+  <main>
+    <section class="relative mt-16 min-h-[calc(100vh-4rem)] overflow-hidden flex items-center">
+      <div class="absolute inset-0">
+        <img
+          src="/images/cree-ton-oracle-hero.jpg"
+          alt="Cartes oracle disposées sur une table de création"
+          class="h-full w-full object-cover"
+          style="filter: brightness(0.42) saturate(0.85) sepia(0.12)"
+        />
+        <div class="absolute inset-0 bg-[#0C4F4C]/50" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0C4F4C]/88 via-[#0C4F4C]/58 to-[#F2E0C9]" />
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
+        <div class="inline-flex items-center rounded-full border border-[#F2E0C9]/35 bg-[#0C4F4C]/75 px-4 py-2 text-[#F2E0C9] text-sm md:text-base mb-6 backdrop-blur-sm">
+          Aucune nouvelle session n’est annoncée pour le moment
+        </div>
+        <p class="font-script text-[#F2E0C9] text-2xl md:text-3xl mb-4 drop-shadow-sm">Une aventure créative et spirituelle</p>
+        <h1 class="font-display italic text-5xl sm:text-6xl md:text-8xl text-[#F8EADB] leading-tight text-balance mb-6 drop-shadow-[0_3px_18px_rgba(12,79,76,0.65)]">
+          Crée ton oracle
+        </h1>
+        <p class="max-w-2xl mx-auto text-lg md:text-xl text-[#F8EADB] leading-relaxed bg-[#0C4F4C]/86 border border-[#F2E0C9]/35 rounded-2xl px-5 py-4 backdrop-blur-md shadow-2xl">
+          Un espace à Genève pour porter ton idée jusqu’au bout, affiner ta vision et matérialiser un projet qui relie spiritualité et concret.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href={waitlistHref} class="btn-gold text-base">Me tenir informée de la prochaine session</a>
+          <a href="#programme" class="inline-flex items-center justify-center rounded-lg border border-[#F2E0C9]/45 px-6 py-3 text-[#F8EADB] bg-[#0C4F4C]/70 hover:bg-[#0C4F4C]/90 transition-colors">
+            Découvrir le chemin
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative py-16 md:py-24 bg-cosmic-purple-dark">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[0.9fr_1.1fr] gap-10 md:gap-16 items-start">
+        <div>
+          <p class="font-script text-cosmic-gold text-xl mb-3">Créer un oracle : un appel de l’âme</p>
+          <h2 class="font-display italic text-3xl md:text-5xl text-cosmic-ivory leading-tight text-balance">
+            Ton idée mérite d’être matérialisée.
+          </h2>
+        </div>
+        <div class="space-y-5 text-cosmic-ivory-dark/85 leading-relaxed">
+          <p>
+            Qu’il soit subtil comme une simple pensée ou avec l’intensité d’une déferlante qui prend tout sur son passage, cet appel est le tien. Et si nous ne savons pas encore exactement pourquoi il est là, nous savons que sa raison d’être est de la plus haute importance sur ton chemin.
+          </p>
+          <ul class="grid gap-3 pt-2">
+            {healingPossibilities.map((item) => (
+              <li class="flex gap-3">
+                <span class="text-cosmic-gold mt-0.5">✦</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p>
+            Autant de possibilités de guérisons et d’évolutions cachées qui font partie du chemin de création de ton oracle.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-cosmic-hero">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
+        <div class="card-glow p-7 md:p-9">
+          <p class="font-script text-cosmic-gold text-xl mb-3">Ce cycle est pour toi si...</p>
+          <ul class="space-y-4 text-cosmic-ivory-dark/85 leading-relaxed">
+            {forYou.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="space-y-5 text-cosmic-ivory-dark/85 leading-relaxed">
+          <h2 class="font-display italic text-3xl md:text-5xl text-cosmic-ivory leading-tight">
+            Créer un oracle est un voyage initiatique
+          </h2>
+          <p>
+            La créativité est un aspect essentiel de la vie. S’octroyer un espace pour concrétiser son idée d’oracle nourrit l’âme et l’esprit.
+          </p>
+          <p>
+            Créer mon oracle m’a appris à naviguer et intégrer mes énergies féminines et masculines. Entendre les appels intérieurs et y répondre avec discipline et structure. Dépasser mes peurs et mes blocages créatifs. Écouter mes différents rythmes intérieurs. Mettre en lumière l’artiste et la prêtresse en moi.
+          </p>
+          <p>
+            C’est un voyage qui a été complètement différent de ce que j’imaginais. Une aventure guidée par mon âme et non plus par mon mental.
+          </p>
+          <p>
+            Une aventure de libération intérieure qui était exactement ce dont j’avais besoin pour continuer sur mon chemin d’âme.
+          </p>
+          <p>
+            Et c’est exactement ce que me disent celles et ceux que j’ai accompagnées à créer leur oracle : « mon oracle m’a ouvert des voies intérieures et dans la matière ».
+          </p>
+          <p class="font-script text-cosmic-gold text-2xl">Caroline</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-cosmic-black text-[#F2E0C9]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="font-script text-cosmic-gold-light text-xl mb-5">L’expérience créatrice comme pratique de connexion à soi et plus grand que soi</p>
+        <blockquote class="font-script text-2xl md:text-4xl leading-relaxed text-[#F8EADB]">
+          «Je ressens déjà les explosions de joie, de fierté, de gratitude. Les ouvertures de cœur en mesurant le chemin parcouru. La curiosité et la détermination devant la suite, inconnue et chargée de promesses.»
+        </blockquote>
+        <div class="divider" />
+        <p class="text-[#F2E0C9]/75 leading-relaxed max-w-2xl mx-auto">
+          Notre promesse : à l’issue du cycle d’ateliers, tu auras ton oracle, la manifestation de ton essence, entre tes mains.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-cosmic-purple-dark">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-5 text-cosmic-ivory-dark/85 leading-relaxed">
+          <p class="font-script text-cosmic-gold text-xl">Un cercle de créatrices inspirées</p>
+          <h2 class="font-display italic text-3xl md:text-5xl text-cosmic-ivory leading-tight">
+            9 ateliers pour tenir ton oracle entre tes mains
+          </h2>
+          <p>
+            Les ateliers « Crée ton Oracle » sont un espace-temps pendant lequel tu pourras explorer ton intuition et ta créativité pour créer ton propre oracle, unique et puissant.
+          </p>
+          <p>
+            L’objectif est de créer ensemble le cercle de création, de soutien et de challenge autour de ton Oracle, de vos Oracles. Te remplir de l’inspiration divine qui te poussera de l’intérieur vers ton propre objectif de concrétisation.
+          </p>
+        </div>
+        <figure>
+          <img src="/images/cree-ton-oracle-naissance.png" alt="Cérémonie de naissance des oracles" class="rounded-2xl border border-cosmic-gold-light/30 shadow-gold" />
+          <figcaption class="mt-3 text-sm text-cosmic-ivory-dark/55 text-center">
+            La cérémonie de naissance des oracles des Pionnières.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="programme" class="relative py-16 md:py-24 overflow-hidden">
+      <div class="absolute inset-0 bg-cosmic-hero" />
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="font-script text-cosmic-gold text-xl mb-3">Les ateliers</p>
+          <h2 class="font-display italic text-3xl md:text-5xl text-cosmic-ivory leading-tight">
+            La logique et la magie
+          </h2>
+          <p class="mt-5 max-w-3xl mx-auto text-cosmic-ivory-dark/75 leading-relaxed">
+            L’accompagnement allie informations techniques, structure, rituels, voyages cosmiques ou chamaniques et connexions à ses guides et à l’Univers. Le calendrier d’une prochaine édition n’est pas encore fixé, mais le parcours reprend les grands passages initiatiques suivants.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          {workshops.map((workshop, index) => (
+            <div class="card-glow p-6 md:p-7">
+              <p class="text-cosmic-gold text-sm tracking-[0.18em] uppercase mb-3">Atelier {index + 1}</p>
+              <h3 class="font-display italic text-2xl text-cosmic-ivory mb-3">{workshop.title}</h3>
+              <p class="text-cosmic-ivory-dark/75 leading-relaxed">{workshop.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-cosmic-purple-dark">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="font-script text-cosmic-gold text-xl mb-3">Témoignages</p>
+          <h2 class="font-display italic text-3xl md:text-5xl text-cosmic-ivory">Elles ont créé un oracle avec nous</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <a href="/eliette-oracle-cesam/" class="card-glow overflow-hidden group">
+            <img src="/images/temoignage-eliette.png" alt="Témoignage d'Eliette" class="w-full aspect-square object-cover" />
+            <div class="p-6">
+              <h3 class="font-display italic text-2xl text-cosmic-ivory group-hover:text-cosmic-gold transition-colors">Lire ou écouter le témoignage d’Eliette</h3>
+            </div>
+          </a>
+          <a href="/cree-ton-oracle-temoignage-donatienne/" class="card-glow overflow-hidden group">
+            <img src="/images/temoignage-donatienne.png" alt="Témoignage de Donatienne" class="w-full aspect-square object-cover" />
+            <div class="p-6">
+              <h3 class="font-display italic text-2xl text-cosmic-ivory group-hover:text-cosmic-gold transition-colors">Découvrir le témoignage de Donatienne</h3>
+            </div>
+          </a>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-5">
+          <img src="/images/temoignage-capture-1.png" alt="Retour de participante" class="rounded-xl border border-cosmic-gold-light/25" />
+          <img src="/images/temoignage-capture-2.png" alt="Retour de participante" class="rounded-xl border border-cosmic-gold-light/25" />
+          <img src="/images/temoignage-capture-3.png" alt="Retour de participante" class="rounded-xl border border-cosmic-gold-light/25" />
+        </div>
+        <div class="mt-10 grid md:grid-cols-[0.8fr_1.2fr] gap-8 items-center">
+          <img src="/images/oracle-chambre-mysteres-magali.jpg" alt="L'oracle de la chambre des mystères de Magali" class="rounded-2xl border border-cosmic-gold-light/25 shadow-gold" />
+          <div>
+            <p class="font-script text-cosmic-gold text-xl mb-3">L’oracle de la chambre des mystères de Magali</p>
+            <p class="text-cosmic-ivory-dark/80 leading-relaxed">
+              Chaque oracle né dans ce chemin a sa propre forme, sa propre vibration et son propre langage. Ce qui compte n’est pas de reproduire une méthode figée, mais de donner une structure solide à ce qui veut passer à travers toi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-cosmic-hero">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="font-script text-cosmic-gold text-xl mb-3">Tes accompagnantes</p>
+          <h2 class="font-display italic text-3xl md:text-5xl text-cosmic-ivory">À Genève</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+          <div class="card-glow overflow-hidden">
+            <img src="/images/caroline-verdier-oracle.png" alt="Caroline Verdier" class="w-full aspect-square object-cover" />
+            <div class="p-6 space-y-4 text-cosmic-ivory-dark/80 leading-relaxed">
+              <h3 class="font-display italic text-3xl text-cosmic-ivory">Caroline</h3>
+              <p>
+                Je suis la fondatrice de ce blog et la créatrice de l’oracle D’une Rive à l’Autre. J’apporte mon expertise en guidant des groupes dans la création personnalisée d’oracles depuis 2020.
+              </p>
+              <p>
+                Aujourd’hui, je développe L’Atelier de Lucette, et notamment L’Étuve : un espace de pratique avec l’oracle D’une Rive à l’Autre, le corps, l’écriture et le discernement pour distinguer intuition, peur, mental et bruit extérieur, puis transformer ce que tu sens en action juste et soutenable.
+              </p>
+              <p>
+                J’aime discuter de la vie devant un cappuccino, le bruit de la pluie, tirer les cartes, faire de la couture, voyager, ma femme et mes enfants.
+              </p>
+            </div>
+          </div>
+          <div class="card-glow overflow-hidden">
+            <img src="/images/julie-mani-oracle.png" alt="Julie Mani" class="w-full aspect-square object-cover" />
+            <div class="p-6 space-y-4 text-cosmic-ivory-dark/80 leading-relaxed">
+              <h3 class="font-display italic text-3xl text-cosmic-ivory">Julie</h3>
+              <p>
+                Julie a rejoint l’aventure dans une précédente édition. En tant que thérapeute et formatrice en communication animale, l’intuition est son outil de travail principal.
+              </p>
+              <p>
+                Elle est aussi facilitatrice en respiration holotropique et anime des cercles de femmes depuis 2020. Les oracles, surtout d’animaux, ont toujours une place dans les groupes qu’elle accompagne.
+              </p>
+              <p>
+                Une prochaine édition pourra reprendre une forme différente selon l’élan, le lieu et les personnes réunies.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-[0.7fr_1.3fr] gap-8 items-center card-glow p-6 md:p-8">
+          <img src="/images/salle-shanti.jpg" alt="Salle du Shanti Club à Genève" class="rounded-xl border border-cosmic-gold-light/25" />
+          <div class="space-y-4 text-cosmic-ivory-dark/80 leading-relaxed">
+            <img src="/images/shanti-club-logo.png" alt="Shanti Club" class="h-16 w-auto" />
+            <p>
+              Les précédents ateliers ont eu lieu au Shanti Club à Genève, dans le quartier des Grottes, à 3 minutes à pieds de la gare Cornavin. Le lieu exact d’une prochaine édition sera confirmé au moment de l’ouverture.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-cosmic-black text-[#F2E0C9]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-5 leading-relaxed text-[#F2E0C9]/78">
+          <p class="font-script text-cosmic-gold-light text-xl">Créer un oracle et se reconnecter à la facilité</p>
+          <h2 class="font-display italic text-3xl md:text-5xl text-[#F8EADB] leading-tight">
+            Créer un oracle pour créer sa vie.
+          </h2>
+          <p>
+            J’imaginais le chemin si inspiré qu’il ne pouvait être accessible qu’à certaines élues. Créer mon propre oracle, c’était une idée présente depuis longtemps, mais lointaine.
+          </p>
+          <p>
+            Moi, artiste ? Moi, suffisamment connectée pour canaliser des messages ? Moi, assez structurée pour mener à bien un tel projet ? Jamais de la vie.
+          </p>
+          <p>
+            Et pourtant. Une année après, les tirages que je fais avec l’oracle que j’ai créé sont d’une justesse et d’une puissance inégalée.
+          </p>
+          <p>
+            Créer mon oracle m’a reconnectée à ma créativité. Oser créer la première carte, me laisser guider par mes élans, voir apparaître les unes après les autres les illustrations. Réaliser qu’elles n’ont rien à voir avec ce que j’imaginais. Et surtout réaliser que créer c’est facile.
+          </p>
+          <p class="font-script text-cosmic-gold-light text-2xl">Julie</p>
+        </div>
+        <img src="/images/connexion-divin-oracle.png" alt="Connexion au divin à travers la création d'oracle" class="rounded-2xl border border-[#F2E0C9]/25 shadow-2xl" />
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-cosmic-hero">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="font-script text-cosmic-gold text-xl mb-3">Anecdotes</p>
+          <h2 class="font-display italic text-3xl md:text-5xl text-cosmic-ivory leading-tight">
+            La rencontre avec Julie
+          </h2>
+        </div>
+        <div class="card-glow p-7 md:p-10 space-y-6 text-cosmic-ivory-dark/85 leading-relaxed">
+          <p>
+            Quelle histoire! Sans entrer dans les détails (que nous raconterons peut-être autour des douceurs que Julie préparera pour nous accompagner lors des ateliers), notre rencontre fait partie de celles qu’il était impossible de rater. Il nous aura fallu des tours et détours à chacune pour nous retrouver dans cet endroit qui ne nous attendait pas logiquement (mais nous attendait pour créer cette rencontre!) pour connecter en moins de temps qu’il ne faut pour le dire. <strong class="text-cosmic-ivory">Une rencontre d’âme à âme.</strong>
+          </p>
+          <p>
+            Les synchronicités. Notre toute première conversation parlait déjà de Crée ton Oracle, c’est fou! On s’est vues deux fois et je lui ai proposé de rejoindre l’aventure. Une évidence. Puis alors que je prenais contact avec la librairie <a href="https://delphica.ch/" class="link-gold">Delphica</a> pour mettre l’oracle D’une Rive à l’Autre en dépôt-vente et organiser une conférence, Julie était sur place et parlait de Crée ton Oracle à la même librairie. Nous n’en avions pas parlé et même pas encore confirmé la co-création de Crée ton Oracle.
+          </p>
+          <p>
+            La fluidité et les synchronicités sans fin sont typiques de ce que j’ai pu expérimenter et voir mes clientes expérimenter : <strong class="text-cosmic-ivory">l’énergie de Crée ton Oracle est le guide</strong> et nous avons simplement à la suivre. C’est exactement la même chose lorsque tu portes un oracle en toi et que je te permets d’y connecter pleinement lors du premier atelier.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-cosmic-purple-dark">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="font-script text-cosmic-gold text-xl mb-3">Questions fréquentes</p>
+          <h2 class="font-display italic text-3xl md:text-5xl text-cosmic-ivory">Avant de rejoindre une prochaine édition</h2>
+        </div>
+        <div class="space-y-5">
+          {faqs.map((faq) => (
+            <details class="card-glow p-6 group">
+              <summary class="cursor-pointer font-display italic text-xl text-cosmic-ivory group-open:text-cosmic-gold transition-colors">
+                {faq.question}
+              </summary>
+              <p class="mt-4 text-cosmic-ivory-dark/80 leading-relaxed">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-cosmic-hero">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="font-script text-cosmic-gold text-xl mb-4">Viens vivre cette connexion au Divin à travers la création de ton oracle</p>
+        <h2 class="font-display italic text-3xl md:text-5xl text-cosmic-ivory leading-tight mb-6">
+          La prochaine session n’est pas encore programmée.
+        </h2>
+        <p class="text-cosmic-ivory-dark/80 leading-relaxed mb-8">
+          Si tu sens que cet accompagnement t’appelle, écris-moi. Je te tiendrai informée quand une nouvelle édition prendra forme et cela m’aidera aussi à sentir l’élan du prochain groupe.
+        </p>
+        <a href={waitlistHref} class="btn-gold">Me tenir informée</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

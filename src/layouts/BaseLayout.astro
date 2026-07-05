@@ -1,0 +1,125 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  seoTitle?: string;
+  description: string;
+  ogImage?: string;
+  ogType?: string;
+  canonical?: string;
+  noindex?: boolean;
+  pubDate?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  articleAuthor?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+}
+
+const {
+  title,
+  seoTitle,
+  description,
+  ogImage,
+  ogType = 'website',
+  canonical = 'https://lacommunautedeloracle.com',
+  noindex = false,
+  pubDate,
+  publishedTime,
+  modifiedTime,
+  articleAuthor,
+  ogImageWidth,
+  ogImageHeight,
+} = Astro.props as Props;
+
+const siteTitle = seoTitle || (
+  title.includes('La Communauté de l\'Oracle')
+    ? title
+    : `${title} | La Communauté de l'Oracle`
+);
+const socialTitle = seoTitle || title;
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+
+    <title>{siteTitle}</title>
+    <link rel="canonical" href={canonical} />
+
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="La Communauté de l'Oracle" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content={String(ogImageWidth || 1200)} />}
+    {ogImage && <meta property="og:image:height" content={String(ogImageHeight || 630)} />}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    {(publishedTime || pubDate) && <meta property="article:published_time" content={publishedTime || pubDate} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {articleAuthor && <meta name="author" content={articleAuthor} />}
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cosmic-purple-dark/90 backdrop-blur-md border-b border-cosmic-gold-light/25">
+      <nav class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="/" class="font-display italic text-lg sm:text-xl leading-tight text-cosmic-gold hover:text-cosmic-gold-light transition-colors">
+          La Communauté de l'Oracle
+        </a>
+        <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm">
+          <a href="/" class="hidden sm:inline text-cosmic-ivory-dark hover:text-cosmic-gold transition-colors">Accueil</a>
+          <a href="/#categories" class="text-cosmic-ivory-dark hover:text-cosmic-gold transition-colors">Articles</a>
+          <a href="/cree-ton-oracle-geneve/" class="text-cosmic-ivory-dark hover:text-cosmic-gold transition-colors">
+            <span class="sm:hidden">Créer</span>
+            <span class="hidden sm:inline">Crée ton oracle</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class="border-t border-cosmic-gold-light/25 bg-cosmic-purple-dark">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+          <div class="text-center md:text-left">
+            <a href="/" class="font-display italic text-lg text-cosmic-gold">
+              La Communauté de l'Oracle
+            </a>
+            <p class="text-cosmic-ivory-dark/60 text-sm mt-1">
+              Par Caroline Verdier
+            </p>
+          </div>
+          <div class="flex gap-6 text-sm text-cosmic-ivory-dark/60">
+            <a href="/mentions-legales" class="hover:text-cosmic-gold transition-colors">Mentions légales</a>
+            <a href="/cgv" class="hover:text-cosmic-gold transition-colors">CGV</a>
+          </div>
+        </div>
+        <div class="divider" />
+        <p class="text-center text-xs text-cosmic-ivory-dark/40">
+          &copy; {new Date().getFullYear()} La Communauté de l'Oracle. Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

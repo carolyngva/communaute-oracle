@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allArticles = await getCollection('articles');
+
+const categoryDisplayNames = {
+  'creation': "Création d'oracle",
+  'elles-l-ont-fait': "Elles l'ont fait !",
+  'inspirations': 'Inspirations',
+};
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  const mapping = {
+    "Création d'oracle": 'creation',
+    "Elles l'ont fait !": 'elles-l-ont-fait',
+    'Inspirations': 'inspirations',
+  };
+  const categories = [...new Set(articles.map((a) => a.data.category))];
+  return categories.map((cat) => ({
+    params: { category: mapping[cat] || cat.toLowerCase().replace(/[^a-z0-9]+/g, '-') },
+    props: { category: cat },
+  }));
+}
+
+const { category } = Astro.props;
+const slug = Astro.params.category;
+const displayName = categoryDisplayNames[slug] || category;
+
+const filtered = allArticles
+  .filter((a) => a.data.category === category)
+  .sort((a, b) => new Date(b.data.pubDate) - new Date(a.data.pubDate));
+---
+
+<BaseLayout
+  title={displayName}
+  description={`Ressources ${displayName.toLowerCase()} pour transformer une création inspirée en oracle réel.`}
+  canonical={`https://lacommunautedeloracle.com/categorie/${slug}/`}
+>
+  <main class="pt-24 pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <a href="/#categories" class="text-sm text-cosmic-ivory-dark/50 hover:text-cosmic-gold transition-colors">
+          &larr; Retour à l'atelier
+        </a>
+      </div>
+
+      <div class="text-center mb-16">
+        <p class="font-script text-cosmic-gold text-lg">{category}</p>
+        <h1 class="font-display italic text-3xl md:text-4xl text-cosmic-ivory mt-2">{displayName}</h1>
+        <div class="divider" />
+        <p class="text-cosmic-ivory-dark/60">{filtered.length} article{filtered.length > 1 ? 's' : ''}</p>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2">
+        {filtered.map((article) => (
+          <a
+            href={`/${article.id.replace(/\.md$/, '')}/`}
+            class="card-glow p-6 md:p-8 group transition-all duration-300 hover:-translate-y-1"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs text-cosmic-ivory-dark/40">{article.data.pubDate}</span>
+            </div>
+            <h2 class="font-display text-xl md:text-2xl text-cosmic-ivory group-hover:text-cosmic-gold transition-colors duration-300 mb-3">
+              {article.data.title}
+            </h2>
+            <p class="text-cosmic-ivory-dark/60 text-sm leading-relaxed">
+              {article.data.description}
+            </p>
+            <div class="mt-4 flex items-center gap-2 text-cosmic-gold text-sm font-medium">
+              <span>Lire l'article</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

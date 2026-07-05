@@ -1,0 +1,183 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Comments from '../components/Comments.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article) => ({
+    params: { slug: article.id.replace(/\.md$/, '') },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await article.render();
+const { title, seoTitle, description, pubDate, publishedTime, modifiedTime, category, ogImage, ogImageWidth, ogImageHeight } = article.data;
+const slug = article.id.replace(/\.md$/, '');
+
+const readingTime = Math.max(1, Math.round(article.body.split(/\s+/).length / 180));
+
+const categoryToSlug: Record<string, string> = {
+  "Création d'oracle": 'creation',
+  "Elles l'ont fait !": 'elles-l-ont-fait',
+  'Inspirations': 'inspirations',
+};
+const catSlug = categoryToSlug[category] || 'creation';
+const showCreateOracleCta = new Set([
+  'eliette-oracle-cesam',
+  'guide-complet-sur-les-codes-isbn-comment-en-obtenir-un-pour-ton-oracle',
+]).has(slug);
+
+function imageUrl(src: string | undefined) {
+  if (!src || src.startsWith('http')) return src;
+  return `https://lacommunautedeloracle.com${src}`;
+}
+---
+
+<BaseLayout
+  title={title}
+  seoTitle={seoTitle}
+  description={description}
+  canonical={`https://lacommunautedeloracle.com/${slug}/`}
+  ogType="article"
+  ogImage={imageUrl(ogImage)}
+  ogImageWidth={ogImageWidth}
+  ogImageHeight={ogImageHeight}
+  pubDate={pubDate}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+  articleAuthor="Caroline Verdier"
+>
+  <main>
+    <!-- Hero -->
+    <section class="relative min-h-[50vh] md:min-h-[60vh] flex items-end justify-center overflow-hidden pt-16">
+      <div class="absolute inset-0">
+        <img
+          src={ogImage || '/images/hero-tarot-hand.jpg'}
+          alt=""
+          class="w-full h-full object-cover"
+          style="filter: brightness(0.82) saturate(0.85) sepia(0.12)"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-cosmic-purple-dark via-cosmic-purple-dark/70 to-cosmic-purple-dark/20" />
+        <div class="absolute inset-0 bg-cosmic-glow opacity-70" />
+      </div>
+
+      <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16 text-center">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <a
+            href="/#categories"
+            class="px-3 py-1 text-xs uppercase tracking-widest font-medium bg-cosmic-purple-dark/80 border border-cosmic-gold/30 text-cosmic-gold rounded-full hover:bg-cosmic-purple-soft/60 transition-colors"
+          >
+            {category}
+          </a>
+          <span class="text-cosmic-ivory-dark/50 text-xs">&middot;</span>
+          <span class="text-cosmic-ivory-dark/60 text-xs">{pubDate}</span>
+          <span class="text-cosmic-ivory-dark/50 text-xs">&middot;</span>
+          <span class="text-cosmic-ivory-dark/60 text-xs">{readingTime} min de lecture</span>
+        </div>
+        <h1 class="font-display italic text-3xl md:text-4xl lg:text-5xl text-cosmic-ivory leading-tight text-balance">
+          {title}
+        </h1>
+      </div>
+
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2">
+        <svg class="w-5 h-5 text-cosmic-gold/40 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="py-12 md:py-16 relative">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-0.5 h-0.5 bg-cosmic-gold/30 rounded-full animate-twinkle" style="animation-delay: 0s" />
+        <div class="absolute top-20 right-1/4 w-1 h-1 bg-cosmic-ivory/20 rounded-full animate-twinkle" style="animation-delay: 1.5s" />
+        <div class="absolute top-40 left-1/3 w-0.5 h-0.5 bg-cosmic-gold/20 rounded-full animate-twinkle" style="animation-delay: 3s" />
+        <div class="absolute bottom-20 right-1/3 w-1 h-1 bg-cosmic-ivory/15 rounded-full" />
+      </div>
+
+      <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <article class="
+          prose prose-lg max-w-none
+          prose-headings:font-display prose-headings:italic prose-headings:text-cosmic-ivory prose-headings:scroll-mt-24
+          prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:border-b prose-h2:border-cosmic-gold-light/35 prose-h2:pb-3
+          prose-h3:text-xl md:prose-h3:text-2xl prose-h3:mt-10 prose-h3:mb-3
+          prose-h4:text-lg prose-h4:mt-8 prose-h4:mb-2
+          prose-p:text-cosmic-ivory-dark/85 prose-p:leading-[1.8] prose-p:mb-5
+          prose-a:text-cosmic-gold prose-a:no-underline hover:prose-a:text-cosmic-gold-light prose-a:transition-colors prose-a:duration-300
+          prose-strong:text-cosmic-ivory prose-strong:font-semibold
+          prose-em:text-cosmic-ivory-dark/90
+          prose-blockquote:border-l-4 prose-blockquote:border-cosmic-gold/40 prose-blockquote:text-cosmic-ivory-dark/85
+          prose-blockquote:font-script prose-blockquote:text-lg md:prose-blockquote:text-xl prose-blockquote:not-italic
+          prose-blockquote:pl-6 prose-blockquote:py-2 prose-blockquote:my-8 prose-blockquote:bg-cosmic-purple-soft/35 prose-blockquote:rounded-r-lg
+          prose-li:text-cosmic-ivory-dark/85 prose-li:leading-relaxed prose-li:my-1.5
+          prose-ol:marker:text-cosmic-gold
+          prose-ul:marker:text-cosmic-gold/60
+          prose-img:rounded-xl prose-img:border prose-img:border-cosmic-gold-light/35 prose-img:shadow-lg prose-img:shadow-cosmic-black/10
+          prose-img:my-8 prose-img:mx-auto
+          prose-hr:border-cosmic-gold-light/30 prose-hr:my-12
+          prose-code:text-cosmic-gold-light prose-code:bg-cosmic-purple-soft/60 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+          first:prose-h1:hidden
+        ">
+          <Content />
+        </article>
+
+        {showCreateOracleCta && (
+          <div class="mt-10 text-center">
+            <a href="/cree-ton-oracle-geneve/" class="btn-gold inline-flex">
+              Je veux créer un oracle!
+            </a>
+          </div>
+        )}
+
+        <!-- Article footer -->
+        <div class="mt-12 pt-8 border-t border-cosmic-purple/30">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-cosmic-gold/50" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+              </svg>
+              <a
+                href={`/categorie/${catSlug}/`}
+                class="text-sm text-cosmic-gold hover:text-cosmic-gold-light transition-colors"
+              >
+                {category}
+              </a>
+            </div>
+            <a
+              href="/#categories"
+              class="btn-gold text-sm inline-flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Retour aux articles
+            </a>
+          </div>
+          <div class="mt-6 text-sm text-cosmic-ivory-dark/40 text-center">
+            Publié le {pubDate} par Caroline Verdier
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Comments slug={slug} />
+
+    <!-- Decorative divider -->
+    <div class="relative py-8">
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-full max-w-2xl mx-auto px-4 flex items-center gap-4">
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-cosmic-gold/20 to-transparent" />
+          <svg width="24" height="24" viewBox="0 0 24 24" class="text-cosmic-gold/40" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="12" cy="12" r="8" opacity="0.5" />
+            <circle cx="12" cy="12" r="11" opacity="0.2" />
+          </svg>
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-cosmic-gold/20 to-transparent" />
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
