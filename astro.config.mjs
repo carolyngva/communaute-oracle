@@ -1,9 +1,13 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
+import rehypeYoutube from './src/plugins/rehype-youtube.mjs';
 
 export default defineConfig({
   site: 'https://lacommunautedeloracle.com',
   integrations: [tailwind()],
+  markdown: {
+    rehypePlugins: [rehypeYoutube],
+  },
   redirects: {
     '/lecouplesacre': '/',
     '/formation-cree-ton-oracle': '/categorie/creation/',
